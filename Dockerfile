@@ -18,7 +18,7 @@ RUN npm run build
 FROM eclipse-temurin:17-jdk-alpine AS backend-builder
 WORKDIR /app/backend
 
-COPY backend/gradle/ backend/gradle/
+COPY backend/gradle/ gradle/
 COPY backend/gradlew backend/build.gradle backend/settings.gradle ./
 RUN chmod +x gradlew && ./gradlew --version
 
