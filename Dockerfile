@@ -22,7 +22,7 @@ COPY backend/gradle/ gradle/
 COPY backend/gradlew backend/build.gradle backend/settings.gradle ./
 RUN chmod +x gradlew && ./gradlew --version
 
-COPY backend/src/ backend/src/
+COPY backend/src/ src/
 RUN ./gradlew bootJar -x test --no-daemon
 
 # STAGE 3: Final Production Runtime Container
