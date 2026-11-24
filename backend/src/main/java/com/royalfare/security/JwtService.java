@@ -19,12 +19,22 @@ public class JwtService {
     private final SecretKey accessKey, refreshKey;
     private final long accessMs, refreshMs;
 
-    public JwtService(@Value("${app.jwt.secret}") String secret,
-                      @Value("${app.jwt.refresh-secret}") String refreshSecret,
-                      @Value("${app.jwt.expires-in}") String expiresIn,
-                      @Value("${app.jwt.refresh-expires-in}") String refreshExpiresIn) {
-        this.accessKey = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
-        this.refreshKey = Keys.hmacShaKeyFor(refreshSecret.getBytes(StandardCharsets.UTF_8));
+    public JwtService(@Value("${app.jwt.secret:}") String secret,
+                      @Value("${app.jwt.refresh-secret:}") String refreshSecret,
+                      @Value("${app.jwt.expires-in:1d}") String expiresIn,
+                      @Value("${app.jwt.refresh-expires-in:7d}") String refreshExpiresIn) {
+        if (secret == null || secret.trim().length() < 32) {
+            throw new IllegalStateException("FATAL: JWT_SECRET environment variable is missing or shorter than 32 characters (256-bit). Please configure a strong JWT_SECRET.");
+        }
+        if (refreshSecret == null || refreshSecret.trim().length() < 32) {
+            throw new IllegalStateException("FATAL: JWT_REFRESH_SECRET environment variable is missing or shorter than 32 characters (256-bit). Please configure a strong JWT_REFRESH_SECRET.");
+        }
+        if (secret.trim().equals(refreshSecret.trim())) {
+            throw new IllegalStateException("FATAL: JWT_SECRET and JWT_REFRESH_SECRET must be independently configured and cannot be identical.");
+        }
+
+        this.accessKey = Keys.hmacShaKeyFor(secret.trim().getBytes(StandardCharsets.UTF_8));
+        this.refreshKey = Keys.hmacShaKeyFor(refreshSecret.trim().getBytes(StandardCharsets.UTF_8));
         this.accessMs = parse(expiresIn, 86_400_000L);
         this.refreshMs = parse(refreshExpiresIn, 7 * 86_400_000L);
     }

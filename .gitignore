@@ -1,8 +1,48 @@
+# Environment Variables & Private Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / Angular Frontend
 node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
 dist/
 .angular/
+
+# Java / Gradle Backend
+backend/build/
+backend/.gradle/
 build/
 .gradle/
+*.class
+*.jar
+!backend/gradle/wrapper/gradle-wrapper.jar
+
+# Databases (SQLite data files)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
 backend/data/*.db
+data/
+/data/
+
+# Logs
 *.log
-.env
+logs/
+
+# IDE / OS specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.idea/
+*.iml
+.vscode/

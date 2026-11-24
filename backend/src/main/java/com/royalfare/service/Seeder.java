@@ -3,6 +3,7 @@ package com.royalfare.service;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.royalfare.db.Db;
+import com.royalfare.security.Roles;
 import com.royalfare.util.U;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/** Bootstrap data on first start (port of seedInitialData): Super Admin, settings, menu, inventory, coupons. */
+/** Bootstrap data on first start: Super Admin, settings, menu, inventory, coupons. */
 @Component
 public class Seeder implements ApplicationRunner {
     private static final Logger log = LoggerFactory.getLogger(Seeder.class);
@@ -26,12 +27,13 @@ public class Seeder implements ApplicationRunner {
     private final PasswordEncoder encoder;
     private final String adminEmail, adminPassword;
 
-    public Seeder(Db db, PasswordEncoder encoder, @Value("${app.admin.email}") String adminEmail,
-                  @Value("${app.admin.password}") String adminPassword) {
+    public Seeder(Db db, PasswordEncoder encoder,
+                  @Value("${app.admin.email:}") String adminEmail,
+                  @Value("${app.admin.password:}") String adminPassword) {
         this.db = db;
         this.encoder = encoder;
-        this.adminEmail = adminEmail;
-        this.adminPassword = adminPassword;
+        this.adminEmail = adminEmail != null ? adminEmail.trim() : "";
+        this.adminPassword = adminPassword != null ? adminPassword.trim() : "";
     }
 
     @Override
@@ -44,17 +46,42 @@ public class Seeder implements ApplicationRunner {
     }
 
     private void seed() throws Exception {
-        // 1. Super Admin
-        Map<String, Object> existing = db.users.findOne(U.map("email", adminEmail));
-        if (existing != null) {
-            db.users.findByIdAndUpdate((String) existing.get("id"), U.map("firstName", "Yash", "lastName", "Tambade",
-                "role", "SUPER_ADMIN", "permissions", List.of("*"), "status", "active", "isVerified", true));
-        }
-        if (db.users.findOne(U.map("role", "SUPER_ADMIN")) == null) {
-            db.users.insert(U.map("firstName", "Yash", "lastName", "Tambade", "email", adminEmail, "phone", "+91 90000 00000",
-                "password", encoder.encode(adminPassword), "role", "SUPER_ADMIN", "permissions", List.of("*"),
-                "status", "active", "isVerified", true, "lastLogin", null));
-            log.info("Super Admin account bootstrapped: {}", adminEmail);
+        // 1. Super Admin Bootstrap
+        // Checks if any SUPER_ADMIN already exists in the database
+        Map<String, Object> existingSuperAdmin = db.users.findOne(U.map("role", Roles.SUPER_ADMIN));
+        if (existingSuperAdmin == null) {
+            if (!adminEmail.isBlank() && !adminPassword.isBlank()) {
+                String cleanEmail = adminEmail.toLowerCase();
+                Map<String, Object> existingUser = db.users.findOne(U.map("email", cleanEmail));
+                if (existingUser != null) {
+                    // Elevate without wiping or overwriting their existing custom password if they already set one
+                    db.users.findByIdAndUpdate((String) existingUser.get("id"), U.map(
+                        "role", Roles.SUPER_ADMIN,
+                        "permissions", List.of("*"),
+                        "status", "active",
+                        "isVerified", true
+                    ));
+                    log.info("Existing user [{}] elevated to initial Super Admin.", cleanEmail);
+                } else {
+                    db.users.insert(U.map(
+                        "firstName", "Super",
+                        "lastName", "Admin",
+                        "email", cleanEmail,
+                        "phone", "+91 90000 00000",
+                        "password", encoder.encode(adminPassword),
+                        "role", Roles.SUPER_ADMIN,
+                        "permissions", List.of("*"),
+                        "status", "active",
+                        "isVerified", true,
+                        "lastLogin", null
+                    ));
+                    log.info("Initial Super Admin account bootstrapped for: {}", cleanEmail);
+                }
+            } else {
+                log.warn("No Super Admin found in database, but ADMIN_EMAIL or ADMIN_PASSWORD was not provided. Super Admin initialization skipped.");
+            }
+        } else {
+            log.info("Super Admin account already exists (ID: {}). Existing credentials preserved.", existingSuperAdmin.get("id"));
         }
 
         // 2. Default settings

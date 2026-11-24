@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.*
+node_modules
+frontend/node_modules
+frontend/dist
+frontend/.angular
+backend/.gradle
+backend/build
+backend/data/*.db
+data/
+*.log
+.DS_Store
