@@ -1,0 +1,62 @@
+<main class="page">
+  <img class="deco corner-tl" src="assets/media/ui/corner-tl.png" alt="">
+  <img class="deco swoosh-tl" src="assets/media/ui/swoosh-tl.png" alt="">
+  <img class="deco corner-br" src="assets/media/ui/corner-br.png" alt="">
+  <img class="deco swoosh-br" src="assets/media/ui/swoosh-br.png" alt="">
+
+  <img class="el hide-m" src="assets/media/ui/float-tomato.png" alt="" style="--s:calc(var(--u)*6.5);top:3%;right:3%;--d:8.0s;--r:8deg;--dl:-0s">
+  <img class="el" src="assets/media/ui/float-slice.png" alt="" style="--s:calc(var(--u)*5.5);top:20%;right:10%;--d:9.5s;--r:-25deg;--dl:-1s">
+  <img class="el" src="assets/media/ui/float-leaf.png" alt="" style="--s:calc(var(--u)*5);top:17%;left:8%;--d:11.0s;--r:-10deg;--dl:-2s">
+  <img class="el" src="assets/media/ui/float-slice.png" alt="" style="--s:calc(var(--u)*6.5);top:34%;left:1.5%;--d:12.5s;--r:20deg;--dl:-3s">
+  <img class="el hide-m" src="assets/media/ui/float-leaf.png" alt="" style="--s:calc(var(--u)*4.5);top:35%;right:2%;--d:14.0s;--r:30deg;--dl:-4s">
+  <img class="el" src="assets/media/ui/float-leaf.png" alt="" style="--s:calc(var(--u)*4);bottom:22%;left:1.5%;--d:8.0s;--r:40deg;--dl:-5s">
+  <img class="el" src="assets/media/ui/float-tomato.png" alt="" style="--s:calc(var(--u)*6);bottom:1%;left:1%;--d:9.5s;--r:-15deg;--dl:-6s">
+  <img class="el" src="assets/media/ui/float-leaf.png" alt="" style="--s:calc(var(--u)*5.5);bottom:2%;right:2.5%;--d:11.0s;--r:-35deg;--dl:-7s">
+  <img class="el hide-m" src="assets/media/ui/float-olive.png" alt="" style="--s:calc(var(--u)*3.2);top:7%;left:22%;--d:12.5s;--r:0deg;--dl:-8s">
+  <img class="el hide-m" src="assets/media/ui/float-olive.png" alt="" style="--s:calc(var(--u)*2.6);top:44%;right:1.5%;--d:14.0s;--r:15deg;--dl:-9s">
+  <img class="el" src="assets/media/ui/float-crumb.png" alt="" style="--s:calc(var(--u)*1.8);top:30%;left:11%;--d:8.0s;--r:0deg;--dl:-10s">
+  <img class="el hide-m" src="assets/media/ui/float-crumb.png" alt="" style="--s:calc(var(--u)*1.6);top:45%;left:2.5%;--d:9.5s;--r:0deg;--dl:-11s">
+  <img class="el hide-m" src="assets/media/ui/float-crumb.png" alt="" style="--s:calc(var(--u)*1.9);top:41%;right:7%;--d:11.0s;--r:0deg;--dl:-12s">
+
+  <header>
+    <div class="brand">
+      <img src="assets/models/logo.png" alt="CRAV logo">
+      <h1>CRAV</h1>
+    </div>
+    <p class="tag">From Craving to Doorstep.</p>
+    <img class="underline" src="assets/media/ui/brush-stroke.png" alt="">
+  </header>
+
+  <section class="heading">
+    <h2>What’s Your<br><span>Today’s</span><br class="mb"> Choice?</h2>
+    <div class="sub"><p>Delicious choices. Endless happiness.</p></div>
+  </section>
+
+  <section class="cards">
+    <article class="card burger" data-href="burger.html" (click)="go('burger.html')" (keydown)="onKey($event, 'burger.html')" tabindex="0" role="link" aria-label="Burger – Explore">
+      <div class="shine"></div>
+      <div class="food"><img src="assets/models/menu/bbq-chicken-burger.png" alt="BBQ chicken burger"></div>
+      <div class="info">
+        <h3>Burger</h3>
+        <p>Bite into Perfection.</p>
+        <button class="btn" type="button" data-href="burger.html" (click)="$event.stopPropagation(); go('burger.html')">Explore <img class="arr" src="assets/media/ui/arrow.png" alt=""></button>
+      </div>
+    </article>
+
+    <article class="card pizza" data-href="pizza.html" (click)="go('pizza.html')" (keydown)="onKey($event, 'pizza.html')" tabindex="0" role="link" aria-label="Pizza – Explore">
+      <div class="shine"></div>
+      <div class="food"><img src="assets/models/menu/bbq-chicken-pizza.png" alt="BBQ chicken pizza"></div>
+      <div class="info">
+        <h3>Pizza</h3>
+        <p>More Cheese. More Love.</p>
+        <button class="btn" type="button" data-href="pizza.html" (click)="$event.stopPropagation(); go('pizza.html')">Explore <img class="arr" src="assets/media/ui/arrow.png" alt=""></button>
+      </div>
+    </article>
+  </section>
+
+  <footer class="bottom">
+    <img src="assets/media/ui/brush-stroke.png" alt="">
+    <p>From Craving to Doorstep. &bull; <a routerLink="/privacy-policy.html" style="color:#fff; text-decoration:underline; font-size:12px;">Privacy Policy</a> &bull; <a routerLink="/terms.html" style="color:#fff; text-decoration:underline; font-size:12px;">Terms &amp; Conditions</a></p>
+    <img src="assets/media/ui/brush-stroke.png" alt="">
+  </footer>
+</main>

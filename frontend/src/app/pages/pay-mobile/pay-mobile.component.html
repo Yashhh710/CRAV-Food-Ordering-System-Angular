@@ -1,0 +1,79 @@
+<div class="pay-card">
+    <div style="text-align: center;">
+      <span class="demo-pill"><i class="fa-solid fa-graduation-cap"></i> Academic Demo Simulation</span>
+    </div>
+
+    <div class="brand-header">
+      <img src="assets/models/logo.png" alt="CRAV" class="brand-logo" onerror="this.src='assets/media/logo.png'">
+      <p style="color: var(--crav-gold); font-size: 13px; font-weight: 500;">From Craving to Doorstep</p>
+    </div>
+
+    <!-- INITIAL STATE -->
+    <div id="state-initial" class="view-state active">
+      <div style="text-align: center; margin-bottom: 12px;">
+        <span class="status-badge status-pending" id="badge-status">
+          <i class="fa-solid fa-clock"></i> Payment Pending
+        </span>
+      </div>
+
+      <div class="amount-large" id="display-amount">₹0.00</div>
+
+      <div class="order-meta-box">
+        <div class="meta-row">
+          <span class="meta-label">Order Reference</span>
+          <span class="meta-value" id="display-order-id">Loading...</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Customer</span>
+          <span class="meta-value" id="display-customer">Valued Customer</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Payment Mode</span>
+          <span class="meta-value" style="color: var(--crav-gold);">Simulated UPI QR</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-pay-now" id="btn-pay-action">
+        <i class="fa-solid fa-lock"></i> Pay Now (Demo)
+      </button>
+    </div>
+
+    <!-- PROCESSING STATE -->
+    <div id="state-processing" class="view-state" style="text-align: center; padding: 20px 0;">
+      <div class="spinner-ring"></div>
+      <h3 style="color: #fff; margin-bottom: 8px;">Processing Demo Payment...</h3>
+      <p style="color: #a0a0a5; font-size: 13px;">Simulating secure mobile transaction...</p>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div id="state-success" class="view-state" style="text-align: center;">
+      <div class="success-check-circle">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h3 style="color: #22c55e; margin-bottom: 6px;">Demo Payment Successful!</h3>
+      <p style="color: #a0a0a5; font-size: 13px; margin-bottom: 20px;">Your transaction has been verified on the server.</p>
+
+      <div class="order-meta-box" style="text-align: left;">
+        <div class="meta-row">
+          <span class="meta-label">Amount Paid</span>
+          <span class="meta-value" style="color: #22c55e;" id="success-amount">₹0.00</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Transaction ID</span>
+          <span class="meta-value" style="font-family: monospace; font-size: 12px;" id="success-txn">TXN-DEMO</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Order ID</span>
+          <span class="meta-value" id="success-order">CRV-DEMO</span>
+        </div>
+      </div>
+
+      <a href="#" class="btn-track" id="btn-goto-tracking">
+        <i class="fa-solid fa-route"></i> Continue to Order Tracking
+      </a>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Academic Project Simulation:</strong> No actual banking channels, cards, or UPI PINs are utilized. No real funds are transferred.
+    </div>
+  </div>

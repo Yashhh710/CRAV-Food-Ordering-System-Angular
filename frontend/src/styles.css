@@ -1,0 +1,3 @@
+/* The original site was multi-page with page markup directly under <body>.
+   Angular host elements must not introduce boxes, so body-level layout rules keep applying to the real content. */
+app-root, app-ui-layer, router-outlet { display: contents; }

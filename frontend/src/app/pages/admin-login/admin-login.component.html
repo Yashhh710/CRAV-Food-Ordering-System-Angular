@@ -1,0 +1,155 @@
+<div class="login-container">
+    <div class="brand-header">
+      <div class="brand-logo">
+        <img src="assets/models/logo.png" alt="CRAV">
+      </div>
+      <h1 class="brand-title">CRAV <span>CONTROL</span></h1>
+      <p class="brand-subtitle">Restaurant Management Center</p>
+    </div>
+
+    <!-- Tab navigation -->
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab-btn active" id="tabLoginBtn" (click)="switchTab('login')">
+        <i class="fa-solid fa-lock"></i> Staff Sign In
+      </button>
+      <button type="button" class="auth-tab-btn" id="tabRequestBtn" (click)="switchTab('request')">
+        <i class="fa-solid fa-user-plus"></i> Request Role Access
+      </button>
+    </div>
+
+    <div class="alert alert-danger" id="errorAlert" role="alert"></div>
+    <div class="alert alert-warning" id="warningAlert" role="alert"></div>
+    <div class="alert alert-success" id="successAlert" role="alert"></div>
+
+    <!-- 1. SIGN IN FORM -->
+    <div id="loginSection">
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label class="form-label" for="adminEmail">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope input-icon"></i>
+            <input type="email" id="adminEmail" class="form-control" placeholder="your.email@crav.example" required autocomplete="username">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="adminPassword">
+            <span>Password</span>
+          </label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-lock input-icon"></i>
+            <input type="password" id="adminPassword" class="form-control" placeholder="••••••••••••" required autocomplete="current-password">
+            <i class="fa-regular fa-eye toggle-password" id="togglePassword"></i>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="loginBtn">
+          <span id="btnText">Sign In to Station</span>
+          <i class="fa-solid fa-arrow-right-to-bracket" id="btnIcon"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- 2. REQUEST ROLE ACCESS FORM -->
+    <div id="requestSection" style="display: none;">
+      <form id="requestAccessForm">
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="form-label" for="reqFname">First Name</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" id="reqFname" class="form-control" placeholder="Amit" required>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="form-label" for="reqLname">Last Name</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-user input-icon"></i>
+                <input type="text" id="reqLname" class="form-control" placeholder="Sharma" required>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqEmail">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope input-icon"></i>
+            <input type="email" id="reqEmail" class="form-control" placeholder="staff.applicant@crav.example" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reqPhone">Phone Number</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-phone input-icon"></i>
+            <input type="tel" id="reqPhone" class="form-control" placeholder="+91 98000 00000" required>
+          </div>
+        </div>
+
+        <!-- Role Selection -->
+        <div class="form-group">
+          <label class="form-label" for="reqRole">Desired Operational Station / Role</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-id-badge input-icon"></i>
+            <select id="reqRole" class="form-select" required (change)="updateRoleHint()">
+              <option value="" disabled selected>-- Select your intended role --</option>
+              <option value="DELIVERY_BOY">🛵 Delivery Boy / Partner (Assigned Orders Console)</option>
+              <option value="KITCHEN_STAFF">🍳 Kitchen Staff (Cooking & KDS Display Station)</option>
+              <option value="ORDER_MANAGER">📦 Order Manager (Order Intake & Kitchen Dispatch)</option>
+              <option value="INVENTORY_MANAGER">🥩 Inventory Manager (Raw Ingredients & Packaging)</option>
+              <option value="CASHIER">💳 Cashier (Counter Billing & Cash Payments)</option>
+              <option value="CUSTOMER_SUPPORT">🎧 Customer Support (Customer Lookup & Reviews)</option>
+              <option value="RESTAURANT_MANAGER">👔 Restaurant Manager (Daily Operations Monitor)</option>
+            </select>
+          </div>
+          <div class="role-hint-card" id="roleHintCard">
+            <i class="fa-solid fa-circle-info text-danger me-1"></i>
+            <span id="roleHintText">Select the role you are applying for. The Super Admin will review and unlock only that operational section for your account.</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="form-label" for="reqPassword">Password</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-lock input-icon"></i>
+                <input type="password" id="reqPassword" class="form-control" placeholder="Create password" required minlength="6">
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="form-label" for="reqPasswordConfirm">Confirm</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-lock input-icon"></i>
+                <input type="password" id="reqPasswordConfirm" class="form-control" placeholder="Repeat password" required minlength="6">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="requestBtn">
+          <span id="reqBtnText">Submit Request to Admin</span>
+          <i class="fa-solid fa-paper-plane" id="reqBtnIcon"></i>
+        </button>
+      </form>
+    </div>
+
+    <div class="security-notice">
+      <div class="security-badge">
+        <i class="fa-solid fa-shield-halved"></i> Role-Based Access Control & Admin Approval Required
+      </div>
+      <p style="font-size: 11.5px; color: #71717a; margin: 4px 0 0;">
+        Access to privileged stations is unlocked strictly upon Super Admin review.
+      </p>
+
+      <a routerLink="/index.html" class="back-home">
+        <i class="fa-regular fa-arrow-left me-1"></i> Return to CRAV Customer Website
+      </a>
+    </div>
+  </div>
