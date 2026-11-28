@@ -132,18 +132,31 @@ Explore the different pages and features of CRAV.
 
 | Category | Technologies |
 |---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| Backend | Node.js, Express.js |
-| Authentication | JSON Web Tokens, bcryptjs |
+| Frontend | Angular 22, TypeScript, HTML5, CSS3, Bootstrap 5 |
+| Backend | Java 17, Spring Boot 3.4 |
+| Authentication | JSON Web Tokens (Access & Refresh), Spring Security |
 | API | REST API |
-| QR Payment | QRCode |
-| Email | Nodemailer |
-| Configuration | dotenv |
-| Security | CORS, Express Rate Limit |
+| Database | SQLite, Spring Data JPA, Hibernate, HikariCP |
+| QR Payment | QR Code Generation Service |
+| Email | SMTP (Gmail) |
+| Configuration | `.env` file, Environment Variables |
+| Build Tools | Gradle 8.11, Node.js, Angular CLI |
+| Containerization | Docker (Multi-stage build, Alpine Linux) |
 | Frontend Hosting | Firebase Hosting |
-| Backend Hosting | Render |
+| Backend Hosting | Render (Docker Web Service) |
 | Version Control | Git, GitHub |
 
+![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Gradle](https://img.shields.io/badge/Gradle-02303A?style=for-the-badge&logo=gradle&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 ---
 
 ## System Architecture
