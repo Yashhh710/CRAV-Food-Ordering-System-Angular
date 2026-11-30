@@ -1,10 +1,8 @@
-
 package com.royalfare.web;
 
 import com.royalfare.util.U;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-
 import java.util.Map;
 
 @RestController
@@ -14,10 +12,7 @@ public class HealthController {
     public Map<String, Object> home() {
         return U.map(
             "status", "online",
-            "project", "CRAV",
-            "message", "CRAV Backend is Running!",
-            "tagline", "From Craving to Doorstep",
-            "mode", "Academic / Demo Mode"
+            "message", "CRAV Backend is Running!"
         );
     }
 
