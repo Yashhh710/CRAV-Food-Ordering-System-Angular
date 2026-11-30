@@ -1,16 +1,20 @@
 
-FROM node:22-alpine
+FROM gradle:8.11.1-jdk17 AS build
 
 WORKDIR /app
 
-COPY package*.json ./
-
-RUN npm install --omit=dev
-
 COPY . .
 
-ENV NODE_ENV=production
+RUN chmod +x gradlew && ./gradlew clean bootJar -x test
 
-EXPOSE 5000
+FROM eclipse-temurin:17-jre
 
-CMD ["npm", "start"]
+WORKDIR /app
+
+COPY --from=build /app/build/libs/*.jar app.jar
+
+EXPOSE 8080
+
+ENV PORT=8080
+
+CMD ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar app.jar"]
