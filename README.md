@@ -2,11 +2,12 @@
 
 # CRAV – From Craving to Doorstep 🍔
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-orange?style=for-the-badge)](https://crav-food-ordering.web.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/Yashhh710/CRAV-Food-Ordering-System)
-[![Firebase](https://img.shields.io/badge/Frontend-Firebase%20Hosting-FFCA28?style=for-the-badge&logo=firebase)](https://crav-food-ordering.web.app/)
-[![Render](https://img.shields.io/badge/Backend-Render-46E3B7?style=for-the-badge&logo=render)](https://crav-food-ordering-system.onrender.com/)
-
+[![Live Demo](https://img.shields.io/badge/Live-Demo-orange?style=for-the-badge)](https://crav-h5cj.onrender.com/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/Yashhh710/CRAV-Food-Ordering-System-Angular)
+[![Angular](https://img.shields.io/badge/Frontend-Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)](https://angular.dev/)
+[![Java](https://img.shields.io/badge/Backend-Java%2017-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://www.java.com/)
+[![Spring Boot](https://img.shields.io/badge/Framework-Spring%20Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Render](https://img.shields.io/badge/Deployment-Render-46E3B7?style=for-the-badge&logo=render)](https://render.com/)
 <img width="100%" src="https://github.com/user-attachments/assets/8d577b42-d7b7-4d8e-9e76-9829e901860a" alt="CRAV Hero"/>
 
 **From Craving to Doorstep**
@@ -130,19 +131,23 @@ Explore the different pages and features of CRAV.
 
 ## Technology Stack
 
-| Category | Technologies |
-|---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| Backend | Node.js, Express.js |
-| Authentication | JSON Web Tokens, bcryptjs |
-| API | REST API |
-| QR Payment | QRCode |
-| Email | Nodemailer |
-| Configuration | dotenv |
-| Security | CORS, Express Rate Limit |
-| Frontend Hosting | Firebase Hosting |
-| Backend Hosting | Render |
-| Version Control | Git, GitHub |
+| Category | Technology | Purpose |
+|:---|:---|:---|
+| Frontend Framework | Angular 22 | Building the user interface |
+| Programming Language | TypeScript | Frontend application logic |
+| Frontend Structure | HTML5 | Web page structure |
+| Styling | CSS3 | UI design and styling |
+| Backend Language | Java 17 | Server-side programming |
+| Backend Framework | Spring Boot 3.4 | Backend application development |
+| API | REST API | Frontend and backend communication |
+| ORM | Spring Data JPA | Database operations |
+| Persistence | Hibernate | Object-relational mapping |
+| Database | SQLite | Data storage |
+| Build Tool | Gradle | Backend build and dependency management |
+| Containerization | Docker | Application containerization |
+| Frontend Hosting | Firebase Hosting | Frontend deployment |
+| Backend Hosting | Render | Backend deployment |
+| Version Control | Git & GitHub | Source code management |
 
 ---
 
@@ -162,40 +167,37 @@ Explore the different pages and features of CRAV.
 
 </div>
 
+## 📁 Project Structure
+
 ```text
-CRAV-Food-Ordering-System/
+CRAV-Food-Ordering-System-Angular/
 │
-├── assets/
-│   ├── css/
-│   ├── js/
-│   ├── images/
-│   │   └── readme-screenshots/
-│   └── media/
+├── frontend/                 # Angular frontend application
+│   └── src/
+│       ├── app/              # Application components and logic
+│       ├── assets/           # Images and static assets
+│       └── environments/     # Environment configuration
 │
-├── server/
-│   ├── config/
-│   └── routes/
+├── backend/                  # Java Spring Boot backend
+│   └── src/
+│       ├── main/
+│       │   ├── java/         # Backend source code
+│       │   │   ├── controller/
+│       │   │   ├── service/
+│       │   │   ├── repository/
+│       │   │   ├── model/
+│       │   │   └── config/
+│       │   │
+│       │   └── resources/    # Application configuration
+│       │
+│       └── test/             # Backend tests
 │
-├── tests/
-│
-├── index.html
-├── about.html
-├── menu.html
-├── burger.html
-├── pizza.html
-├── cart.html
-├── checkout.html
-├── order-tracking.html
-├── login.html
-├── signup.html
-├── wishlist.html
-├── admin-login.html
-├── admin.html
-├── server.js
-├── package.json
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── Dockerfile
 └── README.md
 ```
-
 <div align="center">
 
 ---
@@ -204,52 +206,61 @@ CRAV-Food-Ordering-System/
 
 ### 1. Clone the Repository
 
-</div>
-
 ```bash
-git clone https://github.com/Yashhh710/CRAV-Food-Ordering-System.git
+git clone https://github.com/Yashhh710/CRAV-Food-Ordering-System-Angular.git
 ```
 
 ### 2. Navigate to the Project
 
 ```bash
-cd CRAV-Food-Ordering-System
+cd CRAV-Food-Ordering-System-Angular
 ```
 
-### 3. Install Dependencies
+### 3. Setup the Frontend
+
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-### 4. Configure Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
-PORT=5001
-NODE_ENV=development
-```
-
-Add any other environment variables required by your server configuration.
-
-### 5. Start the Application
-
-**Development mode:**
+Start the Angular development server:
 
 ```bash
-npm run dev
+ng serve
 ```
 
-**Production mode:**
+### 4. Setup the Backend
+
+Open a new terminal and navigate to the backend directory:
 
 ```bash
-npm start
+cd backend
 ```
 
-<div align="center">
+Run the Spring Boot application:
 
-Open the application:
+```bash
+./gradlew bootRun
+```
+
+### 5. Access the Application
+
+Open your browser:
+
+```text
+http://localhost:4200
+```
+
+The Angular frontend communicates with the Spring Boot backend through REST APIs.
+
+---
 
 ## 🌐 Live Demo & Project Links
 
@@ -259,9 +270,9 @@ Explore the deployed CRAV Food Ordering & Delivery Management System through the
 
 | Platform | Description | Link |
 |---|---|---|
-| 🏠 Main Website | Customer-facing CRAV website | [Visit CRAV](https://crav-food-ordering.web.app/) |
-| 🔐 Admin Login | Administrator authentication page | [Admin Login](https://crav-food-ordering.web.app/admin-login.html) |
-| 📊 Admin Dashboard | Administrative control panel | [Admin Dashboard](https://crav-food-ordering.web.app/admin.html) |
+| 🏠 Main Website | Customer-facing CRAV website | [Visit CRAV](https://crav-h5cj.onrender.com/) |
+| 🔐 Admin Login | Administrator authentication page | [Admin Login](https://crav-h5cj.onrender.com/admin-login.html) |
+| 📊 Admin Dashboard | Administrative control panel | [Admin Dashboard](https://crav-h5cj.onrender.com/admin.html) |
 | 🖥️ Render Deployment | Alternative full-stack deployment | [Open Render Website](https://crav-food-ordering-system.onrender.com/) |
 | 📄 Documents | All files | [Documents](https://yashhh710.github.io/CRAV-Food-Ordering-System/documents/index.html) |
 
@@ -269,19 +280,20 @@ Explore the deployed CRAV Food Ordering & Delivery Management System through the
 
 | Page | Link |
 |---|---|
-| Home Page | [Open Home](https://crav-food-ordering.web.app/) |
-| About Us | [About CRAV](https://crav-food-ordering.web.app/about.html) |
-| Food Menu | [Explore Menu](https://crav-food-ordering.web.app/menu.html) |
-| Burger Menu | [Explore Burgers](https://crav-food-ordering.web.app/burger.html) |
-| Pizza Menu | [Explore Pizza](https://crav-food-ordering.web.app/pizza.html) |
-| Shopping Cart | [Open Cart](https://crav-food-ordering.web.app/cart.html) |
-| Checkout | [Open Checkout](https://crav-food-ordering.web.app/checkout.html) |
-| User Login | [Login](https://crav-food-ordering.web.app/login.html) |
-| User Registration | [Sign Up](https://crav-food-ordering.web.app/signup.html) |
-| Wishlist | [My Wishlist](https://crav-food-ordering.web.app/wishlist.html) |
-| User Dashboard | [My Dashboard](https://crav-food-ordering.web.app/dashboard.html) |
-| Order Tracking | [Track Order](https://crav-food-ordering.web.app/order-tracking.html) |
-| Demo Payment | [Payment Page](https://crav-food-ordering.web.app/pay-mobile.html) |
+| Home Page | [Open Home](https://crav-h5cj.onrender.com/) |
+| About Us | [About CRAV](https://crav-h5cj.onrender.com/about.html) |
+| Food Menu | [Explore Menu](https://crav-h5cj.onrender.com/menu.html) |
+| Burger Menu | [Explore Burgers](https://crav-h5cj.onrender.com/burger.html) |
+| Pizza Menu | [Explore Pizza](https://crav-h5cj.onrender.com/pizza.html) |
+| Shopping Cart | [Open Cart](https://crav-h5cj.onrender.com/cart.html) |
+| Checkout | [Open Checkout](https://crav-h5cj.onrender.com/checkout.html) |
+| User Login | [Login](https://crav-h5cj.onrender.com/login.html) |
+| User Registration | [Sign Up](https://crav-h5cj.onrender.com/signup.html) |
+| Wishlist | [My Wishlist](https://crav-h5cj.onrender.com/wishlist.html) |
+| User Dashboard | [My Dashboard](https://crav-h5cj.onrender.com/dashboard.html) |
+| Order Tracking | [Track Order](https://crav-h5cj.onrender.com/order-tracking.html) |
+| Demo Payment | [Payment Page](https://crav-h5cj.onrender.com/pay-mobile.html) |
+| Admin Panel | [Admin Dashboard](https://crav-h5cj.onrender.com/admin.html) |
 
 ### ⚙️ Backend & API
 
